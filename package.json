@@ -1,6 +1,6 @@
 {
   "scripts": {},
   "devDependencies": {
-    "cypress": "^14.5.3"
+    "cypress": "^15.21.2"
   }
 }
