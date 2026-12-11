@@ -1,0 +1,486 @@
+:root {
+  --suggestion-dark-color: #002855;
+  --suggestion-secondary-dark-color: #5d7999;
+  --suggestion-medium-color: #1980b3;
+  --suggestion-secondary-medium-color: #b8c9db;
+  --suggestion-light-color: #dfe5ed;
+  --suggestion-secondary-light-color: #f2f5f7;
+  --suggestion-alert-color: #a0270a;
+  --suggestion-accent-color: #fae196;
+  --suggestion-white-color: #ffffff;
+
+  --suggestion-font-size: 1em; /* same as the browser default font size, often 16px */
+  --suggestion-font-family: 'Public Sans', sans-serif;
+  --suggestion-font-family-heading: 'EB Garamond', serif;
+}
+
+#suggestions {
+  color: var(--suggestion-dark-color);
+  font-family: var(--suggestion-font-family);
+  font-size: var(--suggestion-font-size);
+}
+
+#suggestions .container {
+  max-width: 800px;
+}
+
+#suggestion-heading-wrapper {
+  margin-left: -.75rem;
+  margin-right: -.75rem;
+  margin-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.suggestion-link {
+  text-decoration: none !important;
+}
+
+.suggestion-link h3 {
+  display: inline;
+  font-size: 1.2rem;
+  color: var(--suggestion-medium-color);
+  font-family: var(--suggestion-font-family) !important;
+}
+
+.suggestion-link:hover h3 {
+  text-decoration: underline;
+}
+
+.suggestion-link.suggestion-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--suggestion-accent-color);
+  display: inline-flex;
+  gap: 3px;
+}
+
+.suggestion-link.suggestion-button h3 {
+  margin-bottom: 0;
+  color: var(--suggestion-dark-color);
+  display: block;
+  width: auto;
+  white-space: nowrap;
+}
+
+.suggestion-link.suggestion-button span {
+  display: block;
+}
+
+.suggestion-link i {
+  display: inline;
+  width: auto;
+  margin-top: 1px;
+  padding: 0;
+  font-size: 1.2rem;
+  color: var(--suggestion-dark-color) !important;
+}
+
+.suggestion-dialog-overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: center;
+  z-index: 10000;
+}
+
+.suggestion-dialog-modal {
+  color: var(--suggestion-dark-color);
+  background-color: var(--suggestion-white-color);
+  position: fixed;
+  transform: translate(-50%, -50%);
+  min-height: 60px;
+  width: min(650px, calc(100vw - 50px));
+  z-index: 10001;
+  padding: 0;
+}
+
+#suggestion-dialog-top {
+  padding: 0.75rem;
+  margin: 0;
+  background-color: var(--suggestion-dark-color);
+  color: var(--suggestion-white-color);
+  cursor: move;
+}
+
+#suggestion-dialog-top i {
+  font-size: 1.5rem;
+}
+
+#suggestion-dialog-handle {
+  position: relative;
+}
+
+#suggestion-dialog-handle i {
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+#suggestion-dialog-top button {
+  padding: 0.25rem;
+  padding-right: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+#suggestion-dialog-top button:focus-visible {
+  outline-color: var(--white-color) !important;
+}
+
+#suggestion-dialog-content {
+  max-height: calc(100vh - 150px);
+  overflow-y: scroll;
+}
+
+/* Dynamic viewport height for compatible mobile browsers */
+@supports (height: 100dvh) {
+  #suggestion-dialog-content {
+    max-height: calc(100dvh - 150px);
+  }
+}
+
+#suggestion-form a {
+  color: var(--suggestion-medium-color);
+  font-weight: bold;
+}
+
+#suggestion-form label {
+  margin-bottom: 0.5rem;
+  cursor: text;
+}
+
+#suggestion-form legend {
+  font-size: 16px;
+  margin-bottom: 0.5rem;
+}
+
+#suggestion-form input[type=text] {
+  overflow: hidden;
+  width: 100%;
+  color: var(--suggestion-dark-color);
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  padding-right: 2.5rem;
+}
+
+#suggestion-form input[type=text].suggestion-error {
+  margin-bottom: 3px;
+}
+
+#suggestion-form input[type="radio"] {
+  accent-color: var(--suggestion-dark-color);
+}
+
+#suggestion-form input[type="radio"]:focus-visible {
+  outline-offset: 1px !important;
+}
+
+#suggestion-form input::placeholder {
+  color: var(--suggestion-secondary-dark-color);
+}
+
+#suggestion-form textarea {
+  width: 100%;
+  color: var(--suggestion-dark-color);
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  padding-right: 2rem;
+}
+
+/* Disabling textarea resizing in firefox */
+@-moz-document url-prefix() {
+  #suggestion-form textarea {
+    resize: none;
+  }
+}
+
+#suggestion-form textarea.suggestion-error {
+  margin-bottom: 0;
+}
+
+#suggestion-form p.suggestion-error {
+  color: var(--suggestion-alert-color);
+}
+
+#suggestion-form p.suggestion-error a {
+  color: var(--suggestion-alert-color);
+  text-decoration: underline;
+}
+
+#suggestion-title {
+  font-weight: bold;
+  font-size: 1.5rem;
+  font-family: var(--suggestion-font-family) !important;
+}
+
+#suggestion-subtitle {
+  color: var(--suggestion-dark-color);
+  margin-bottom: 3rem;
+}
+
+#suggestion-vocab-wrapper {
+  margin-bottom: 0.5rem;
+  font-size: 0;
+}
+
+#suggestion-vocab-wrapper label {
+  appearance: none;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  padding-left: 0.25rem;
+  font-size: initial;
+}
+
+#suggestion-vocab-wrapper input {
+  cursor: pointer;
+}
+
+#suggestion-vocab-wrapper input:checked {
+  background-color: var(--suggestion-medium-color);
+  border-color: var(--suggestion-dark-color);
+}
+
+.suggestion-input-label {
+  display: block;
+  font-weight: bold;
+  width: fit-content;
+}
+
+h5.suggestion-input-label {
+  font-size: var(--suggestion-font-size);
+}
+
+h5.suggestion-input-label a {
+  text-decoration: underline !important;
+}
+
+.suggestion-input {
+  border: none;
+  border-radius: 0;
+  background-color: var(--suggestion-light-color);
+  border-bottom: 1px solid var(--suggestion-dark-color);
+}
+
+.suggestion-clear-input {
+  position: relative;
+  cursor: pointer;
+}
+
+.suggestion-clear-input i {
+  position: absolute;
+  top: 13px;
+  right: 10px;
+}
+
+.suggestion-clear-input i.spinner {
+  right: 10px;
+}
+
+.suggestion-term-label {
+  color: var(--suggestion-dark-color);
+}
+
+.suggestion-chip-list {
+  margin-bottom: 0.25rem;
+}
+
+.suggestion-chip {
+  position: relative;
+  display: inline-block;
+  background-color: var(--suggestion-dark-color);
+  color: var(--suggestion-white-color);
+  padding: 10px 30px 10px 10px;
+  margin-right: 0.25rem;
+  margin-bottom: 0.25rem;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.suggestion-chip i {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+}
+
+.suggestion-search-wrapper {
+  position:relative;
+}
+
+.suggestion-search-wrapper ul {
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  background-color: var(--white-color);
+}
+
+.suggestion-search-wrapper ul.show {
+  display: block;
+}
+
+.suggestion-dropdown {
+  width: 100%;
+}
+
+.suggestion-dropdown button {
+  border: none;
+  border-radius: 0;
+  background-color: var(--suggestion-light-color);
+  color: var(--suggestion-dark-color);
+  text-align: left;
+  height: 40px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--suggestion-dark-color);
+}
+
+.suggestion-dropdown button:hover, .suggestion-dropdown button:active, .suggestion-dropdown button:focus-visible, .suggestion-dropdown button.show {
+  background-color: var(--suggestion-light-color) !important;
+  color: var(--suggestion-dark-color) !important;
+}
+
+.suggestion-dropdown button::after {
+  content: none;
+}
+
+.suggestion-dropdown i.fa-chevron-down {
+  position: absolute;
+  right: 13px;
+  top: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.suggestion-dropdown ul {
+  inset: 38px auto auto 0px !important;
+  border: 1px solid var(--suggestion-light-color);
+  border-radius: 0;
+  padding: 0;
+  width: 100%;
+  max-height: 226px;
+  overflow-y: scroll;
+  margin-top: 0 !important;
+}
+
+.suggestion-dropdown a, .suggestion-dropdown span {
+  color: var(--suggestion-dark-color) !important;
+  font-weight: normal !important;
+  white-space: wrap;
+  padding: 0.25rem 0.75rem;
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.suggestion-dropdown a:hover, .suggestion-dropdown a:active,
+.suggestion-dropdown span:hover, .suggestion-dropdown span:active {
+  background-color: var(--suggestion-secondary-light-color);
+}
+
+.suggestion-dropdown li:focus-visible {
+  outline-offset: -3px !important;
+   background-color: var(--suggestion-secondary-light-color);
+}
+
+#suggestion-meeting-info {
+  color: var(--suggestion-dark-color);
+  margin-top: 1rem;
+}
+
+#suggestion-dialog-footer {
+  background-color: var(--suggestion-secondary-dark-color);
+}
+
+#suggestion-dialog-footer span {
+  color: var(--suggestion-white-color);
+}
+
+#suggestion-form-submit button {
+  border: none;
+  background-color: var(--suggestion-dark-color);
+  color: var(--suggestion-white-color);
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+}
+
+#suggestion-form-submit button:focus-visible {
+  outline-color: var(--white-color) !important;
+}
+
+/* Setting scrollbar style separately in Firefox */
+@-moz-document url-prefix() {
+  #suggestion-dialog-content {
+    scrollbar-color: var(--suggestion-secondary-dark-color) var(--suggestion-secondary-light-color);
+  }
+
+  #suggestion-dialog-content textarea {
+    scrollbar-color: var(--suggestion-secondary-dark-color) var(--suggestion-light-color);
+  }
+} 
+
+/* Setting scrollbar styles for Webkit based browsers (Chrome, Safari, Edge, etc) */
+#suggestion-dialog-content::-webkit-scrollbar {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+#suggestion-dialog-content::-webkit-scrollbar:vertical {
+    width: 15px;
+}
+
+#suggestion-dialog-content::-webkit-scrollbar-thumb {
+    border-radius: 0px;
+    border: 1px solid var(--suggestion-secondary-dark-color);
+    background-color: var(--suggestion-secondary-dark-color);
+}
+
+#suggestion-dialog-content::-webkit-scrollbar-track { 
+    background-color: var(--suggestion-secondary-light-color); 
+    border-radius: 0px; 
+}
+
+#suggestion-form textarea::-webkit-scrollbar {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+#suggestion-form textarea::-webkit-scrollbar:vertical {
+  width: 10px;
+}
+
+#suggestion-form textarea::-webkit-scrollbar-thumb {
+    border-radius: 0px;
+    border: 1px solid var(--suggestion-secondary-dark-color);
+    background-color: var(--suggestion-secondary-dark-color);
+}
+
+#suggestion-form textarea::-webkit-scrollbar-track { 
+    background-color: var(--suggestion-light-color); 
+    border-radius: 0px; 
+}
+
+#suggestion-dialog-content .dropdown-menu::-webkit-scrollbar {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+#suggestion-dialog-content .dropdown-menu::-webkit-scrollbar:vertical {
+    width: 15px;
+}
+
+#suggestion-dialog-content .dropdown-menu::-webkit-scrollbar-thumb {
+    border-radius: 0px;
+    border: 1px solid var(--suggestion-secondary-dark-color);
+    background-color: var(--suggestion-secondary-dark-color);
+}
+
+#suggestion-dialog-content .dropdown-menu::-webkit-scrollbar-track { 
+    background-color: var(--suggestion-secondary-light-color); 
+    border-radius: 0px; 
+}

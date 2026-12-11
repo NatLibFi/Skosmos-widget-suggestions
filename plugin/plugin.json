@@ -1,0 +1,29 @@
+{
+  "js": [
+    "widget.js",
+    "components/basic-input.js",
+    "components/chip-list.js",
+    "components/clear-input.js",
+    "components/draggable-dialog.js",
+    "components/exact-match-input.js",
+    "components/group-input.js",
+    "components/message-failure.js",
+    "components/message-success.js",
+    "components/relation-input.js",
+    "components/submit-button.js",
+    "components/suggestion-change-form.js",
+    "components/suggestion-change.js",
+    "components/suggestion-new-form.js",
+    "components/suggestion-new.js",
+    "components/term-input.js",
+    "util/meeting-dates.js",
+    "util/translations-en.js",
+    "util/translations-fi.js",
+    "util/translations-se.js",
+    "util/translations-sv.js",
+    "util/translations.js",
+    "vue-app.js"
+  ],
+  "css": ["stylesheet.css"],
+  "callback": ["suggestionCallback"]
+}
